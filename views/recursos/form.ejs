@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= accion === 'crear' ? 'Subir Recurso' : 'Editar Recurso' %> - EduRecursos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="/" class="logo">
+        <span class="logo-icon">📚</span>
+        <div><div class="logo-text">EduRecursos</div><div class="logo-sub">Cusco, Peru</div></div>
+      </a>
+      <nav>
+        <a href="/recursos">Inicio</a>
+        <a href="/recursos/mis-recursos">Mis Recursos</a>
+        <a href="/auth/logout">Salir</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="form-container">
+      <a href="/recursos/mis-recursos" class="btn-volver">← Volver a mis recursos</a>
+      <h1><%= accion === 'crear' ? '📤 Subir nuevo recurso' : '✏️ Editar recurso' %></h1>
+      <% if (accion === 'crear') { %>
+        <div class="alerta-info">💡 Comparte materiales educativos para ayudar a estudiantes de bajos recursos de Cusco.</div>
+      <% } %>
+      <% if (error) { %><div class="alerta-error">⚠️ <%= error %></div><% } %>
+      <div class="form-card">
+        <form method="POST" action="<%= accion === 'crear' ? '/recursos' : '/recursos/actualizar/' + recurso.id %>">
+          <div class="form-group">
+            <label>Titulo del recurso *</label>
+            <input type="text" name="titulo" required value="<%= recurso ? recurso.titulo : '' %>" placeholder="Ej: Matematicas - Algebra para 3ro de secundaria">
+          </div>
+          <div class="form-group">
+            <label>Descripcion</label>
+            <textarea name="descripcion" rows="3" placeholder="Describe brevemente el contenido del recurso..."><%= recurso ? recurso.descripcion : '' %></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Materia *</label>
+              <select name="categoria" required>
+                <option value="">Seleccionar...</option>
+                <% ['Matematicas','Comunicacion','Ciencias','Historia','Ingles','Arte','Educacion Fisica','Otro'].forEach(cat => { %>
+                  <option value="<%= cat %>" <%= recurso && recurso.categoria === cat ? 'selected' : '' %>><%= cat %></option>
+                <% }); %>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nivel educativo *</label>
+              <select name="nivel" required>
+                <option value="">Seleccionar...</option>
+                <% ['Primaria','Secundaria','Superior'].forEach(niv => { %>
+                  <option value="<%= niv %>" <%= recurso && recurso.nivel === niv ? 'selected' : '' %>><%= niv %></option>
+                <% }); %>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tipo de recurso</label>
+            <select name="tipo">
+              <% ['PDF','Documento','Presentacion','Video','Otro'].forEach(t => { %>
+                <option value="<%= t %>" <%= recurso && recurso.tipo === t ? 'selected' : '' %>><%= t %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>URL del recurso * <small style="color:#6B7280">(Google Drive, YouTube, etc.)</small></label>
+            <input type="text" name="url" required value="<%= recurso ? recurso.url : '' %>" placeholder="https://drive.google.com/...">
+          </div>
+          <div class="form-acciones">
+            <button type="submit" class="btn-guardar"><%= accion === 'crear' ? '📤 Publicar recurso' : '✅ Guardar cambios' %></button>
+            <a href="/recursos/mis-recursos" class="btn-cancelar">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer><p>📚 <strong>EduRecursos Cusco</strong> — Educacion gratuita para todos &copy; 2026</p></footer>
+</body>
+</html>

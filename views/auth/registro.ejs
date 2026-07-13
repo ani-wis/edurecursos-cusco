@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - EduRecursos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="/" class="logo">
+        <span class="logo-icon">📚</span>
+        <div><div class="logo-text">EduRecursos</div><div class="logo-sub">Cusco, Peru</div></div>
+      </a>
+    </div>
+  </header>
+  <main>
+    <div class="auth-container">
+      <div class="auth-card">
+        <h1>🎓 Crear cuenta</h1>
+        <p class="subtitulo">Registrate y accede a recursos educativos gratuitos</p>
+        <% if (error) { %>
+          <div class="alerta-error">⚠️ <%= error %></div>
+        <% } %>
+        <form method="POST" action="/auth/registro">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" name="nombre" required placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label>Apellido</label>
+              <input type="text" name="apellido" required placeholder="Tu apellido">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Correo electronico</label>
+            <input type="email" name="email" required placeholder="tucorreo@gmail.com">
+          </div>
+          <div class="form-group">
+            <label>Institucion educativa</label>
+            <input type="text" name="institucion" placeholder="Ej: I.E. Inca Garcilaso de la Vega">
+          </div>
+          <div class="form-group">
+            <label>Contrasena</label>
+            <input type="password" name="password" required placeholder="Minimo 6 caracteres">
+          </div>
+          <div class="form-group">
+            <label>Confirmar contrasena</label>
+            <input type="password" name="password2" required placeholder="Repite la contrasena">
+          </div>
+          <button type="submit" class="btn-guardar" style="width:100%;margin-top:0.5rem">Crear cuenta gratis</button>
+        </form>
+        <div class="link-abajo">
+          ¿Ya tienes cuenta? <a href="/auth/login">Inicia sesion</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><p>📚 <strong>EduRecursos Cusco</strong> — Educacion gratuita para todos</p></footer>
+</body>
+</html>

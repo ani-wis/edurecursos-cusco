@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= recurso.titulo %> - EduRecursos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="/" class="logo">
+        <span class="logo-icon">📚</span>
+        <div><div class="logo-text">EduRecursos</div><div class="logo-sub">Cusco, Peru</div></div>
+      </a>
+      <nav>
+        <a href="/recursos">Inicio</a>
+        <% if (usuario) { %>
+          <a href="/recursos/mis-recursos">Mis Recursos</a>
+          <a href="/auth/logout">Salir</a>
+        <% } else { %>
+          <a href="/auth/login">Ingresar</a>
+          <a href="/auth/registro" class="btn-nav">Registrarse</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="detalle-container">
+      <a href="/recursos" class="btn-volver">← Volver al catalogo</a>
+      <div class="detalle-card">
+        <div class="detalle-top">
+          <div class="detalle-icono">
+            <% const iconos = { 'PDF': '📄', 'Documento': '📝', 'Presentacion': '📊', 'Video': '🎥', 'Otro': '📎' }; %>
+            <%= iconos[recurso.tipo] || '📎' %>
+          </div>
+          <div>
+            <h1><%= recurso.titulo %></h1>
+            <div class="detalle-badges">
+              <span class="badge badge-cat"><%= recurso.categoria %></span>
+              <span class="badge badge-nivel"><%= recurso.nivel %></span>
+              <span class="badge badge-tipo"><%= recurso.tipo %></span>
+            </div>
+          </div>
+        </div>
+        <div class="detalle-body">
+          <p><%= recurso.descripcion %></p>
+          <div class="detalle-info">
+            <div class="info-item">
+              <div class="info-label">Autor</div>
+              <div class="info-valor">👤 <%= recurso.autor_nombre %></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Institucion</div>
+              <div class="info-valor"><%= recurso.institucion || 'No especificada' %></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Descargas</div>
+              <div class="info-valor">⬇️ <%= recurso.descargas %></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Publicado</div>
+              <div class="info-valor"><%= recurso.fecha_publicacion %></div>
+            </div>
+          </div>
+          <div class="detalle-acciones">
+            <a href="/recursos/descargar/<%= recurso.id %>" class="btn-descargar-grande" target="_blank">⬇️ Descargar recurso</a>
+            <a href="/recursos" class="btn-volver-grande">← Volver</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><p>📚 <strong>EduRecursos Cusco</strong> — Educacion gratuita para todos &copy; 2026</p></footer>
+</body>
+</html>

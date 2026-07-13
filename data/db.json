@@ -1,0 +1,128 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Admin",
+      "apellido": "Sistema",
+      "email": "admin@edurecursos.pe",
+      "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+      "rol": "admin",
+      "institucion": "EduRecursos Huancayo",
+      "fecha_registro": "2026-01-01"
+    },
+    {
+      "id": 2,
+      "nombre": "Maria",
+      "apellido": "Quispe",
+      "email": "maria@test.pe",
+      "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+      "rol": "estudiante",
+      "institucion": "I.E. Mariscal Castilla",
+      "fecha_registro": "2026-01-15"
+    },
+    {
+      "id": 3,
+      "nombre": "Ana Sheyla",
+      "apellido": "Ramos Flores",
+      "email": "74027509@continental.edu.pe",
+      "password": "$2a$10$bL07qTZQH2TIhE4Of0qjrufcNTojoSNFByWGTMMEaBQXgjwl3XZf6",
+      "rol": "estudiante",
+      "institucion": "Universidad Continental",
+      "fecha_registro": "2026-07-13"
+    }
+  ],
+  "recursos": [
+    {
+      "id": 1,
+      "titulo": "Matematicas Basicas - Algebra",
+      "descripcion": "Material completo de algebra para secundaria, incluye ejercicios resueltos y teoría explicada paso a paso.",
+      "categoria": "Matematicas",
+      "nivel": "Secundaria",
+      "tipo": "PDF",
+      "url": "https://drive.google.com/file/algebra-basica",
+      "autor_id": 1,
+      "autor_nombre": "Admin Sistema",
+      "institucion": "EduRecursos Huancayo",
+      "descargas": 45,
+      "fecha_publicacion": "2026-01-10",
+      "aprobado": true
+    },
+    {
+      "id": 2,
+      "titulo": "Comunicacion - Comprension Lectora",
+      "descripcion": "Guia de comprension lectora con textos adaptados para estudiantes de bajos recursos.",
+      "categoria": "Comunicacion",
+      "nivel": "Secundaria",
+      "tipo": "Documento",
+      "url": "https://drive.google.com/file/comprension-lectora",
+      "autor_id": 2,
+      "autor_nombre": "Maria Quispe",
+      "institucion": "I.E. Mariscal Castilla",
+      "descargas": 32,
+      "fecha_publicacion": "2026-01-12",
+      "aprobado": true
+    },
+    {
+      "id": 3,
+      "titulo": "Historia del Peru - Resumen Completo",
+      "descripcion": "Resumen de historia del Peru desde culturas preincas hasta la actualidad, ideal para examenes.",
+      "categoria": "Historia",
+      "nivel": "Secundaria",
+      "tipo": "Documento",
+      "url": "https://drive.google.com/file/historia-peru",
+      "autor_id": 1,
+      "autor_nombre": "Admin Sistema",
+      "institucion": "EduRecursos Huancayo",
+      "descargas": 68,
+      "fecha_publicacion": "2026-01-14",
+      "aprobado": true
+    },
+    {
+      "id": 4,
+      "titulo": "Ciencias - El Sistema Solar",
+      "descripcion": "Material didactico sobre el sistema solar con imagenes y explicaciones para nivel primaria.",
+      "categoria": "Ciencias",
+      "nivel": "Primaria",
+      "tipo": "Presentacion",
+      "url": "https://drive.google.com/file/sistema-solar",
+      "autor_id": 2,
+      "autor_nombre": "Maria Quispe",
+      "institucion": "I.E. Mariscal Castilla",
+      "descargas": 28,
+      "fecha_publicacion": "2026-01-16",
+      "aprobado": true
+    },
+    {
+      "id": 5,
+      "titulo": "Ingles Basico - Vocabulario y Gramatica",
+      "descripcion": "Guia de ingles basico para estudiantes sin acceso a academias privadas.",
+      "categoria": "Ingles",
+      "nivel": "Secundaria",
+      "tipo": "PDF",
+      "url": "https://drive.google.com/file/ingles-basico",
+      "autor_id": 1,
+      "autor_nombre": "Admin Sistema",
+      "institucion": "EduRecursos Huancayo",
+      "descargas": 89,
+      "fecha_publicacion": "2026-01-18",
+      "aprobado": true
+    },
+    {
+      "id": 6,
+      "titulo": "Presidentes del Perú",
+      "descripcion": "historia ",
+      "categoria": "Historia",
+      "nivel": "Primaria",
+      "tipo": "PDF",
+      "url": "https://www.youtube.com/watch?v=CZTb151OZjA",
+      "autor_id": 3,
+      "autor_nombre": "Ana Sheyla Ramos Flores",
+      "institucion": "Universidad Continental",
+      "descargas": 0,
+      "fecha_publicacion": "2026-07-13",
+      "aprobado": false
+    }
+  ],
+  "nextUsuarioId": 4,
+  "nextRecursoId": 8
+}

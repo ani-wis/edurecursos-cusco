@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Recursos - EduRecursos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="/" class="logo">
+        <span class="logo-icon">📚</span>
+        <div><div class="logo-text">EduRecursos</div><div class="logo-sub">Cusco, Peru</div></div>
+      </a>
+      <nav>
+        <a href="/recursos">Inicio</a>
+        <a href="/recursos/mis-recursos">Mis Recursos</a>
+        <a href="/recursos/nuevo" class="btn-nav">+ Subir Recurso</a>
+        <span class="nav-usuario">👤 <%= usuario.nombre %></span>
+        <a href="/auth/logout">Salir</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-header">
+      <h1>📂 Mis Recursos</h1>
+      <a href="/recursos/nuevo" class="btn-nuevo">+ Subir nuevo recurso</a>
+    </div>
+
+    <% if (recursos.length === 0) { %>
+      <div class="tabla-container">
+        <div class="empty-state">
+          <p style="font-size:3rem">📭</p>
+          <p>Aun no has subido ningun recurso.</p>
+          <a href="/recursos/nuevo" class="btn-nuevo" style="display:inline-block;margin-top:1rem">+ Subir mi primer recurso</a>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="tabla-container">
+        <table class="tabla-recursos">
+          <thead>
+            <tr>
+              <th>Titulo</th>
+              <th>Materia</th>
+              <th>Nivel</th>
+              <th>Descargas</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% recursos.forEach(r => { %>
+              <tr>
+                <td><strong><%= r.titulo %></strong></td>
+                <td><%= r.categoria %></td>
+                <td><%= r.nivel %></td>
+                <td>⬇️ <%= r.descargas %></td>
+                <td>
+                  <span class="estado-badge <%= r.aprobado ? 'estado-aprobado' : 'estado-pendiente' %>">
+                    <%= r.aprobado ? '✅ Publicado' : '⏳ Pendiente' %>
+                  </span>
+                </td>
+                <td>
+                  <div class="tabla-acciones">
+                    <a href="/recursos/ver/<%= r.id %>" class="btn-ver">Ver</a>
+                    <a href="/recursos/editar/<%= r.id %>" class="btn-editar">Editar</a>
+                    <form method="POST" action="/recursos/eliminar/<%= r.id %>" style="display:inline"
+                          onsubmit="return confirm('¿Eliminar este recurso?')">
+                      <button type="submit" class="btn-eliminar">Eliminar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+  <footer><p>📚 <strong>EduRecursos Cusco</strong> — Educacion gratuita para todos &copy; 2026</p></footer>
+</body>
+</html>
